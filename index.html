@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jurnal Perlengkapan Syar'i - Botanical Edition</title>
+    <title>Syar'i Check - Botanical Edition</title>
+    <!-- PWA Manifest & Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#729872">
+    <meta name="description" content="SOP Ceklist & Manajemen Lemari untuk menjaga kerapihan, kebersihan, dan kesempurnaan berbusana syar'i harianmu.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Syar'i Check">
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -152,6 +161,121 @@
             0%, 100% { box-shadow: 0 0 15px rgba(247, 170, 179, 0.4); }
             50% { box-shadow: 0 0 25px rgba(247, 170, 179, 0.8); }
         }
+
+        /* Flame Streak Animation */
+        .flame-active {
+            animation: flameFlicker 1.8s infinite ease-in-out;
+        }
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.55)); }
+            50% { transform: scale(1.12) rotate(2deg); filter: drop-shadow(0 0 12px rgba(234, 88, 12, 0.8)); }
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background-color: #cbd5cb;
+            border-radius: 9999px;
+            transition: background-color 0.25s ease;
+        }
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 9999px;
+            transition: transform 0.25s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #729872;
+        }
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        /* Text Size Preferences */
+        html.text-size-small { font-size: 14px; }
+        html.text-size-normal { font-size: 16px; }
+        html.text-size-large { font-size: 18px; }
+
+        /* Dark Mode (Botanical Night Edition) */
+        body.dark-mode {
+            background-color: #161d18;
+            background-image: radial-gradient(#263329 0.75px, transparent 0.75px), radial-gradient(#263329 0.75px, #161d18 0.75px);
+            color: #e2ece4;
+        }
+        body.dark-mode .glass-card {
+            background: rgba(28, 38, 31, 0.88);
+            border-color: rgba(82, 108, 86, 0.45);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+        body.dark-mode .bg-white\/80,
+        body.dark-mode .bg-white\/85,
+        body.dark-mode .bg-white\/90,
+        body.dark-mode .bg-white\/60,
+        body.dark-mode .bg-white\/50,
+        body.dark-mode .bg-white {
+            background-color: rgba(34, 46, 38, 0.92) !important;
+        }
+        body.dark-mode .bg-sage-50,
+        body.dark-mode .bg-sage-50\/90,
+        body.dark-mode .bg-sage-50\/80,
+        body.dark-mode .bg-cream-50\/70,
+        body.dark-mode .bg-cream-100,
+        body.dark-mode .bg-cream-100\/80 {
+            background-color: rgba(42, 56, 46, 0.85) !important;
+        }
+        body.dark-mode .bg-sage-100,
+        body.dark-mode .bg-sage-100\/90 {
+            background-color: rgba(58, 78, 63, 0.75) !important;
+        }
+        body.dark-mode .text-sage-800,
+        body.dark-mode .text-gray-800,
+        body.dark-mode .text-gray-700 {
+            color: #e4efe6 !important;
+        }
+        body.dark-mode .text-sage-700 {
+            color: #b7d1ba !important;
+        }
+        body.dark-mode .text-gray-600,
+        body.dark-mode .text-gray-500 {
+            color: #a6b8aa !important;
+        }
+        body.dark-mode .border-sage-100,
+        body.dark-mode .border-sage-200,
+        body.dark-mode .border-sage-300,
+        body.dark-mode .border-cream-200 {
+            border-color: rgba(94, 122, 99, 0.4) !important;
+        }
+        body.dark-mode input,
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background-color: rgba(24, 33, 27, 0.9) !important;
+            color: #e8f2ea !important;
+            border-color: rgba(94, 122, 99, 0.5) !important;
+        }
+        body.dark-mode .toggle-slider {
+            background-color: #3f5243;
+        }
     </style>
 </head>
 <body class="text-gray-700 min-h-screen relative pb-12">
@@ -167,11 +291,19 @@
                 <i class="fa-solid fa-seedling text-sage-500"></i> Syar'i With Heart & Grace
             </div>
             <h1 class="font-serif text-3xl sm:text-5xl font-bold text-sage-800 tracking-tight mb-2">
-                Jurnal Perlengkapan Syar'i 🌸
+                Syar'i Check 🌸
             </h1>
             <p class="text-gray-600 text-sm sm:text-base max-w-lg mx-auto font-medium">
                 SOP Ceklist & Manajemen Lemari untuk menjaga kerapihan, kebersihan, dan kesempurnaan berbusana syar'i harianmu.
             </p>
+            <div class="mt-3 flex items-center justify-center gap-2 flex-wrap">
+                <button id="pwa-install-btn" onclick="installPWA()" class="hidden text-xs font-bold bg-gradient-to-r from-sage-500 to-eucalyptus hover:from-sage-700 hover:to-sage-800 text-white px-4 py-2 rounded-full shadow-md transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i> Pasang Aplikasi (PWA)
+                </button>
+                <span id="pwa-offline-badge" class="hidden text-[11px] font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-200 inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-wifi"></i> Mode Offline Aktif
+                </span>
+            </div>
         </header>
 
         <!-- QUOTE & REMINDER CARD -->
@@ -206,7 +338,10 @@
                     <i class="fa-solid fa-shirt"></i> Lemari & Stok
                 </button>
                 <button onclick="switchTab('logs')" id="tab-logs" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 flex items-center gap-2 text-sage-800 hover:bg-sage-100">
-                    <i class="fa-solid fa-book-bookmark"></i> Riwayat Laporan
+                    <i class="fa-solid fa-book-bookmark"></i> <span data-i18n="tabLogs">Riwayat Laporan</span>
+                </button>
+                <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition duration-200 flex items-center gap-2 text-sage-800 hover:bg-sage-100">
+                    <i class="fa-solid fa-gear"></i> <span data-i18n="tabSettings">Pengaturan</span>
                 </button>
             </div>
         </div>
@@ -267,6 +402,38 @@
                     </div>
                     <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Kepatuhan SOP</span>
                     <div id="stat-percentage" class="text-2xl sm:text-3xl font-extrabold text-sage-800 mt-0.5">0%</div>
+                </div>
+            </div>
+
+            <!-- RUNTUNAN API (STREAK HARIAN) -->
+            <div class="glass-card rounded-3xl p-5 border border-amber-200/90 bg-gradient-to-r from-amber-50/75 via-white/90 to-rose-50/50 relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 w-full lg:w-auto">
+                        <div id="streak-flame-icon" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 text-orange-400 flex items-center justify-center text-2xl shrink-0 shadow-inner border border-amber-200 transition-all duration-300">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700">Runtunan Api Syar'i</h3>
+                                <span id="streak-status-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-200">Mulai Hari Ini</span>
+                            </div>
+                            <div class="flex items-baseline gap-2 mt-0.5">
+                                <span id="streak-current" class="text-2xl sm:text-3xl font-extrabold text-orange-600">0</span>
+                                <span class="text-xs sm:text-sm font-bold text-sage-800">Hari Berturut-turut</span>
+                                <span class="text-xs text-gray-400 mx-1">•</span>
+                                <span class="text-xs font-semibold text-gray-600">Rekor Terbaik: <strong id="streak-best" class="text-amber-700">0 hari</strong></span>
+                            </div>
+                            <p id="streak-subtitle" class="text-[11px] text-gray-500 mt-0.5">Lengkapi SOP seluruh santri (100%) setiap hari untuk menjaga api tetap menyala.</p>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 7 Hari Terakhir -->
+                    <div class="flex flex-col items-center lg:items-end gap-1.5 w-full lg:w-auto">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">7 Hari Terakhir</span>
+                        <div id="streak-week-strip" class="flex items-center gap-2">
+                            <!-- Dynamically populated 7-day flame dots -->
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -406,6 +573,510 @@
             </div>
         </div>
 
+        <!-- ================= SECTION 5: PENGATURAN ================= -->
+        <div id="section-settings" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Sidebar Navigasi Pengaturan -->
+                <div class="glass-card rounded-3xl p-4 border border-sage-200 h-fit">
+                    <div class="px-3 py-2 mb-2 border-b border-sage-100">
+                        <h2 class="font-serif font-bold text-lg text-sage-800 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-sage-500"></i> <span data-i18n="settingsTitle">Pengaturan</span>
+                        </h2>
+                        <p class="text-[11px] text-gray-500 mt-0.5">Kelola akun, tampilan & preferensi.</p>
+                    </div>
+                    <nav class="space-y-1.5">
+                        <button onclick="switchSettingsPanel('account')" id="snav-account" class="settings-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2.5 transition bg-sage-500 text-white shadow-sm">
+                            <i class="fa-solid fa-user-shield w-4 text-center"></i> Akun & Profil
+                        </button>
+                        <button onclick="switchSettingsPanel('appearance')" id="snav-appearance" class="settings-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2.5 transition text-sage-800 hover:bg-sage-100">
+                            <i class="fa-solid fa-palette w-4 text-center"></i> Tampilan & Bahasa
+                        </button>
+                        <button onclick="switchSettingsPanel('notifications')" id="snav-notifications" class="settings-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2.5 transition text-sage-800 hover:bg-sage-100">
+                            <i class="fa-solid fa-bell w-4 text-center"></i> Notifikasi
+                        </button>
+                        <button onclick="switchSettingsPanel('privacy')" id="snav-privacy" class="settings-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2.5 transition text-sage-800 hover:bg-sage-100">
+                            <i class="fa-solid fa-lock w-4 text-center"></i> Privasi & Izin
+                        </button>
+                        <button onclick="switchSettingsPanel('storage')" id="snav-storage" class="settings-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2.5 transition text-sage-800 hover:bg-sage-100">
+                            <i class="fa-solid fa-database w-4 text-center"></i> Penyimpanan & Data
+                        </button>
+                        <button onclick="switchSettingsPanel('about')" id="snav-about" class="settings-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2.5 transition text-sage-800 hover:bg-sage-100">
+                            <i class="fa-solid fa-circle-info w-4 text-center"></i> Bantuan & Informasi
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Konten Panel Pengaturan -->
+                <div class="lg:col-span-3 space-y-6">
+
+                    <!-- 1. AKUN & PROFIL -->
+                    <div id="spanel-account" class="settings-panel space-y-5">
+                        <div class="glass-card rounded-3xl p-6 border border-sage-200">
+                            <h3 class="font-serif font-bold text-xl text-sage-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-id-card text-sage-500"></i> Akun & Profil
+                            </h3>
+                            <p class="text-xs text-gray-500 mb-5 pb-3 border-b border-sage-100">Ubah data diri, foto profil, keamanan kata sandi, dan status akun Anda.</p>
+
+                            <!-- Foto Profil -->
+                            <div class="flex flex-col sm:flex-row items-center gap-4 mb-6 p-4 rounded-2xl bg-sage-50/80 border border-sage-100">
+                                <div id="profile-avatar-preview" class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sage-300 to-rose-200 text-white flex items-center justify-center text-2xl font-bold overflow-hidden shadow-sm border-2 border-white shrink-0">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div class="text-center sm:text-left flex-1">
+                                    <h4 class="font-bold text-sm text-sage-800">Foto Profil</h4>
+                                    <p class="text-[11px] text-gray-500 mb-2.5">Format JPG, PNG, atau WEBP. Tersimpan di perangkat Anda.</p>
+                                    <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                                        <label class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-sage-500 hover:bg-sage-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-camera"></i> Unggah Foto
+                                            <input type="file" id="profile-photo-input" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
+                                        </label>
+                                        <button type="button" onclick="removeProfilePhoto()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-500 text-xs font-bold border border-rose-200 transition">
+                                            Hapus Foto
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Data Diri -->
+                            <form onsubmit="saveProfileSettings(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-sage-800 mb-1">Nama Lengkap</label>
+                                        <input type="text" id="set-profile-name" placeholder="Nama lengkap Anda" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 focus:ring-2 focus:ring-sage-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-sage-800 mb-1">Email</label>
+                                        <input type="email" id="set-profile-email" placeholder="nama@email.com" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 focus:ring-2 focus:ring-sage-400 outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-sage-800 mb-1">Nomor Telepon / WhatsApp</label>
+                                    <input type="tel" id="set-profile-phone" placeholder="08xxxxxxxxxx" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 focus:ring-2 focus:ring-sage-400 outline-none">
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-700 text-white text-xs font-bold transition shadow-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-floppy-disk"></i> Simpan Data Diri
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Keamanan: Kata Sandi & 2FA -->
+                        <div class="glass-card rounded-3xl p-6 border border-sage-200 space-y-5">
+                            <h4 class="font-serif font-bold text-lg text-sage-800 flex items-center gap-2 pb-2 border-b border-sage-100">
+                                <i class="fa-solid fa-shield-halved text-sage-500"></i> Keamanan & Kata Sandi
+                            </h4>
+
+                            <form onsubmit="changePassword(event)" class="space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-sage-800 mb-1">Kata Sandi Lama</label>
+                                        <input type="password" id="set-pass-old" required placeholder="••••••••" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 outline-none focus:ring-2 focus:ring-sage-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-sage-800 mb-1">Kata Sandi Baru</label>
+                                        <input type="password" id="set-pass-new" required minlength="6" placeholder="Min. 6 karakter" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 outline-none focus:ring-2 focus:ring-sage-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-sage-800 mb-1">Konfirmasi Sandi Baru</label>
+                                        <input type="password" id="set-pass-confirm" required minlength="6" placeholder="Ulangi sandi baru" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 outline-none focus:ring-2 focus:ring-sage-400">
+                                    </div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="submit" class="px-4 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-bold border border-sage-200 transition">
+                                        <i class="fa-solid fa-key mr-1"></i> Perbarui Kata Sandi
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- 2FA Toggle -->
+                            <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-cream-100/80 border border-cream-200">
+                                <div>
+                                    <h5 class="font-bold text-xs sm:text-sm text-sage-800 flex items-center gap-2">
+                                        Autentikasi Dua Faktor (2FA)
+                                        <span id="twofa-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">Nonaktif</span>
+                                    </h5>
+                                    <p class="text-[11px] text-gray-500 mt-0.5">Tambahkan lapisan verifikasi kode OTP ekstra saat masuk ke akun.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="set-twofa" onchange="toggleTwoFactor(this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Keluar & Hapus Akun -->
+                        <div class="glass-card rounded-3xl p-6 border border-rose-200 bg-rose-50/20">
+                            <h4 class="font-serif font-bold text-lg text-rose-600 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Zona Akun
+                            </h4>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button type="button" onclick="openAccountActionModal('logout')" class="flex-1 px-4 py-2.5 rounded-xl bg-white hover:bg-sage-50 text-sage-800 font-bold text-xs border border-sage-200 transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Keluar (Log Out)
+                                </button>
+                                <button type="button" onclick="openAccountActionModal('delete')" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-user-xmark"></i> Hapus Akun
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. TAMPILAN & BAHASA -->
+                    <div id="spanel-appearance" class="settings-panel hidden glass-card rounded-3xl p-6 border border-sage-200 space-y-6">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-sage-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-palette text-sage-500"></i> Tampilan & Bahasa
+                            </h3>
+                            <p class="text-xs text-gray-500 pb-3 border-b border-sage-100">Sesuaikan tema visual, bahasa aplikasi, dan kenyamanan ukuran teks.</p>
+                        </div>
+
+                        <!-- Tema -->
+                        <div>
+                            <label class="block text-xs font-bold text-sage-800 mb-2.5">Pilihan Tema Aplikasi</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" onclick="setTheme('light')" id="theme-btn-light" class="p-4 rounded-2xl border-2 border-sage-500 bg-cream-50/70 text-left transition flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-sun"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-xs sm:text-sm text-sage-800">Mode Terang</div>
+                                        <div class="text-[11px] text-gray-500">Light Mode Botanical</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="setTheme('dark')" id="theme-btn-dark" class="p-4 rounded-2xl border-2 border-sage-200 bg-white/80 text-left transition flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-sage-800 text-amber-300 flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-moon"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-xs sm:text-sm text-sage-800">Mode Gelap</div>
+                                        <div class="text-[11px] text-gray-500">Dark Mode Nyaman di Mata</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bahasa -->
+                        <div>
+                            <label for="set-language" class="block text-xs font-bold text-sage-800 mb-2">Bahasa Aplikasi</label>
+                            <select id="set-language" onchange="setLanguage(this.value)" class="w-full sm:w-72 text-xs sm:text-sm p-3 rounded-xl border border-sage-200 bg-white/90 font-semibold text-sage-800 outline-none focus:ring-2 focus:ring-sage-400">
+                                <option value="id">🇮🇩 Bahasa Indonesia</option>
+                                <option value="en">🇬🇧 English</option>
+                                <option value="ar">🇸🇦 العربية (Bahasa Arab)</option>
+                            </select>
+                        </div>
+
+                        <!-- Ukuran Teks -->
+                        <div>
+                            <label class="block text-xs font-bold text-sage-800 mb-2.5">Ukuran Teks (Kenyamanan Membaca)</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="setTextSize('small')" id="tsize-small" class="py-3 px-4 rounded-xl border-2 border-sage-200 text-xs font-bold text-sage-800 transition hover:bg-sage-50">
+                                    Aa • Kecil
+                                </button>
+                                <button type="button" onclick="setTextSize('normal')" id="tsize-normal" class="py-3 px-4 rounded-xl border-2 border-sage-500 bg-sage-50 text-sm font-bold text-sage-800 transition">
+                                    Aa • Normal
+                                </button>
+                                <button type="button" onclick="setTextSize('large')" id="tsize-large" class="py-3 px-4 rounded-xl border-2 border-sage-200 text-base font-bold text-sage-800 transition hover:bg-sage-50">
+                                    Aa • Besar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. NOTIFIKASI -->
+                    <div id="spanel-notifications" class="settings-panel hidden glass-card rounded-3xl p-6 border border-sage-200 space-y-5">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-sage-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-bell text-sage-500"></i> Notifikasi
+                            </h3>
+                            <p class="text-xs text-gray-500 pb-3 border-b border-sage-100">Atur saluran notifikasi dan jenis pemberitahuan yang ingin Anda terima.</p>
+                        </div>
+
+                        <!-- Saluran Utama -->
+                        <div class="space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700">Saluran Pemberitahuan</h4>
+                            <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/80 border border-sage-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                                    <div>
+                                        <div class="font-bold text-xs sm:text-sm text-sage-800">Notifikasi Push di Perangkat</div>
+                                        <div class="text-[11px] text-gray-500">Tampilkan pengingat langsung di browser atau perangkat Anda.</div>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="notif-push" onchange="updateNotificationSetting('push', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/80 border border-sage-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <div class="font-bold text-xs sm:text-sm text-sage-800">Notifikasi lewat Email</div>
+                                        <div class="text-[11px] text-gray-500">Kirim rekap dan pemberitahuan penting ke alamat email terdaftar.</div>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="notif-email" onchange="updateNotificationSetting('email', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Jenis Pemberitahuan -->
+                        <div class="space-y-2.5 pt-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700">Jenis Pemberitahuan</h4>
+                            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-sage-50/80 border border-sage-100 cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-xs sm:text-sm text-sage-800">Pengingat Ceklist SOP Harian</div>
+                                    <div class="text-[11px] text-gray-500">Ingatkan pengecekan ciput, handsock, dan kaos kaki setiap hari.</div>
+                                </div>
+                                <input type="checkbox" id="notif-type-sop" class="checkbox-custom" onchange="updateNotificationSetting('typeSop', this.checked)">
+                            </label>
+                            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-sage-50/80 border border-sage-100 cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-xs sm:text-sm text-sage-800">Pengingat Runtunan Api 🔥</div>
+                                    <div class="text-[11px] text-gray-500">Pemberitahuan jika runtunan harian hampir terputus.</div>
+                                </div>
+                                <input type="checkbox" id="notif-type-streak" class="checkbox-custom" onchange="updateNotificationSetting('typeStreak', this.checked)">
+                            </label>
+                            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-sage-50/80 border border-sage-100 cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-xs sm:text-sm text-sage-800">Peringatan Stok Lemari Rendah</div>
+                                    <div class="text-[11px] text-gray-500">Notifikasi saat stok bersih perlengkapan kurang dari 2 item.</div>
+                                </div>
+                                <input type="checkbox" id="notif-type-stock" class="checkbox-custom" onchange="updateNotificationSetting('typeStock', this.checked)">
+                            </label>
+                            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-sage-50/80 border border-sage-100 cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-xs sm:text-sm text-sage-800">Ringkasan Laporan Mingguan</div>
+                                    <div class="text-[11px] text-gray-500">Rekap tingkat kepatuhan SOP santri setiap akhir pekan.</div>
+                                </div>
+                                <input type="checkbox" id="notif-type-weekly" class="checkbox-custom" onchange="updateNotificationSetting('typeWeekly', this.checked)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. PRIVASI & IZIN -->
+                    <div id="spanel-privacy" class="settings-panel hidden glass-card rounded-3xl p-6 border border-sage-200 space-y-6">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-sage-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-lock text-sage-500"></i> Privasi & Izin
+                            </h3>
+                            <p class="text-xs text-gray-500 pb-3 border-b border-sage-100">Kelola izin akses perangkat dan siapa saja yang dapat melihat data Anda.</p>
+                        </div>
+
+                        <!-- Akses Perangkat -->
+                        <div class="space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700">Akses Perangkat</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/80 border border-sage-100">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center"><i class="fa-solid fa-camera"></i></div>
+                                        <div>
+                                            <div class="font-bold text-xs text-sage-800">Kamera</div>
+                                            <div class="text-[10px] text-gray-500">Foto profil & dokumentasi</div>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="perm-camera" onchange="updatePermission('camera', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/80 border border-sage-100">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                                        <div>
+                                            <div class="font-bold text-xs text-sage-800">Lokasi</div>
+                                            <div class="text-[10px] text-gray-500">Zona waktu & jadwal lokal</div>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="perm-location" onchange="updatePermission('location', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/80 border border-sage-100">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></div>
+                                        <div>
+                                            <div class="font-bold text-xs text-sage-800">Penyimpanan</div>
+                                            <div class="text-[10px] text-gray-500">Ekspor & impor cadangan</div>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="perm-storage" onchange="updatePermission('storage', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/80 border border-sage-100">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center"><i class="fa-solid fa-microphone"></i></div>
+                                        <div>
+                                            <div class="font-bold text-xs text-sage-800">Mikrofon</div>
+                                            <div class="text-[10px] text-gray-500">Catatan suara singkat</div>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="perm-microphone" onchange="updatePermission('microphone', this.checked)">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visibilitas Data -->
+                        <div class="space-y-3 pt-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700">Visibilitas Data</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-sage-800 mb-1.5">Siapa yang dapat melihat Profil?</label>
+                                    <select id="vis-profile" onchange="updateVisibility('profile', this.value)" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 font-semibold text-sage-800 outline-none focus:ring-2 focus:ring-sage-400">
+                                        <option value="all">Semua Pengurus & Pembina</option>
+                                        <option value="admin">Hanya Admin / Ketua</option>
+                                        <option value="private">Privat (Hanya Saya)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-sage-800 mb-1.5">Siapa yang dapat melihat Aktivitas Jurnal?</label>
+                                    <select id="vis-activity" onchange="updateVisibility('activity', this.value)" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 bg-white/90 font-semibold text-sage-800 outline-none focus:ring-2 focus:ring-sage-400">
+                                        <option value="all">Semua Pengurus & Pembina</option>
+                                        <option value="admin">Hanya Admin / Ketua</option>
+                                        <option value="private">Privat (Hanya Saya)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. PENYIMPANAN & DATA -->
+                    <div id="spanel-storage" class="settings-panel hidden glass-card rounded-3xl p-6 border border-sage-200 space-y-6">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-sage-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-database text-sage-500"></i> Penyimpanan & Data
+                            </h3>
+                            <p class="text-xs text-gray-500 pb-3 border-b border-sage-100">Bersihkan data sementara, buat cadangan data, dan atur sinkronisasi cloud.</p>
+                        </div>
+
+                        <!-- Cache & Penggunaan Penyimpanan -->
+                        <div class="p-4 rounded-2xl bg-sage-50/80 border border-sage-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs font-bold text-sage-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-broom text-sage-600"></i> Cache & Penyimpanan Lokal
+                                </div>
+                                <p class="text-[11px] text-gray-500 mt-0.5">Total penyimpanan terpakai: <strong id="storage-usage-text" class="text-sage-800">0 KB</strong>. Membersihkan cache tidak menghapus data santri.</p>
+                            </div>
+                            <button type="button" onclick="clearAppCache()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-500 font-bold text-xs border border-rose-200 transition shrink-0 flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash-arrow-up"></i> Bersihkan Cache
+                            </button>
+                        </div>
+
+                        <!-- Backup & Restore -->
+                        <div class="space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700">Cadangan Data (Backup & Restore)</h4>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" onclick="exportBackupData()" class="px-4 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-700 text-white font-bold text-xs transition shadow-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-download"></i> Unduh Cadangan (JSON)
+                                </button>
+                                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-xs border border-sage-200 transition inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-upload"></i> Pulihkan dari File JSON
+                                    <input type="file" id="import-backup-input" accept="application/json,.json" class="hidden" onchange="importBackupData(event)">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Sinkronisasi Cloud -->
+                        <div class="p-4 rounded-2xl bg-cream-100/80 border border-cream-200 space-y-3">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                    <div>
+                                        <div class="font-bold text-xs sm:text-sm text-sage-800">Sinkronisasi Otomatis ke Cloud</div>
+                                        <div class="text-[11px] text-gray-500">Sinkronkan data santri, jurnal SOP, dan stok secara berkala.</div>
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="set-cloud-sync" onchange="toggleCloudSync(this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-cream-200 text-[11px] text-gray-500">
+                                <span>Sinkronisasi terakhir: <strong id="cloud-last-sync" class="text-sage-800">Belum pernah</strong></span>
+                                <button type="button" onclick="syncNow()" class="text-xs font-bold text-sage-700 hover:text-sage-900 inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> Sinkronkan Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. BANTUAN & INFORMASI APLIKASI -->
+                    <div id="spanel-about" class="settings-panel hidden glass-card rounded-3xl p-6 border border-sage-200 space-y-6">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-sage-800 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-sage-500"></i> Bantuan & Informasi Aplikasi
+                            </h3>
+                            <p class="text-xs text-gray-500 pb-3 border-b border-sage-100">Pusat bantuan, kontak dukungan, dokumen legal, dan informasi versi aplikasi.</p>
+                        </div>
+
+                        <!-- FAQ Accordion -->
+                        <div class="space-y-2.5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700">Pusat Bantuan (FAQ)</h4>
+                            <details class="group rounded-2xl bg-white/80 border border-sage-100 p-3.5">
+                                <summary class="font-bold text-xs sm:text-sm text-sage-800 cursor-pointer list-none flex justify-between items-center">
+                                    Bagaimana cara menjaga Runtunan Api tetap menyala?
+                                    <i class="fa-solid fa-chevron-down text-xs text-sage-500 transition group-open:rotate-180"></i>
+                                </summary>
+                                <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-sage-100">Pastikan seluruh santri aktif telah dicentang lengkap (Ciput, Handsock, dan Kaos Kaki) hingga kepatuhan mencapai 100% setiap harinya.</p>
+                            </details>
+                            <details class="group rounded-2xl bg-white/80 border border-sage-100 p-3.5">
+                                <summary class="font-bold text-xs sm:text-sm text-sage-800 cursor-pointer list-none flex justify-between items-center">
+                                    Apakah data saya aman jika browser ditutup?
+                                    <i class="fa-solid fa-chevron-down text-xs text-sage-500 transition group-open:rotate-180"></i>
+                                </summary>
+                                <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-sage-100">Ya, semua data santri, jurnal harian, stok lemari, dan pengaturan tersimpan otomatis di perangkat Anda. Anda juga dapat mengunduh cadangan JSON di menu Penyimpanan & Data.</p>
+                            </details>
+                            <details class="group rounded-2xl bg-white/80 border border-sage-100 p-3.5">
+                                <summary class="font-bold text-xs sm:text-sm text-sage-800 cursor-pointer list-none flex justify-between items-center">
+                                    Bagaimana cara membagikan laporan harian ke grup WhatsApp?
+                                    <i class="fa-solid fa-chevron-down text-xs text-sage-500 transition group-open:rotate-180"></i>
+                                </summary>
+                                <p class="text-xs text-gray-500 mt-2 pt-2 border-t border-sage-100">Buka tab Jurnal SOP Santri lalu klik tombol <strong>Salin Laporan Grup</strong>. Format laporan siap langsung ditempel (paste) ke WhatsApp atau Telegram.</p>
+                            </details>
+                        </div>
+
+                        <!-- Hubungi Dukungan & Dokumen Legal -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="openSupportModal()" class="p-3.5 rounded-2xl bg-gradient-to-r from-sage-500 to-eucalyptus hover:from-sage-700 hover:to-sage-800 text-white font-bold text-xs transition shadow-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-headset"></i> Hubungi Dukungan
+                            </button>
+                            <button type="button" onclick="openLegalModal('terms')" class="p-3.5 rounded-2xl bg-white/80 hover:bg-sage-50 text-sage-800 font-bold text-xs border border-sage-200 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-contract text-sage-500"></i> Syarat & Ketentuan
+                            </button>
+                            <button type="button" onclick="openLegalModal('privacy')" class="p-3.5 rounded-2xl bg-white/80 hover:bg-sage-50 text-sage-800 font-bold text-xs border border-sage-200 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-shield-heart text-rose-400"></i> Kebijakan Privasi
+                            </button>
+                        </div>
+
+                        <!-- Informasi Versi Aplikasi -->
+                        <div class="p-4 rounded-2xl bg-sage-50/80 border border-sage-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-seedling"></i></div>
+                                <div>
+                                    <div class="font-serif font-bold text-sm text-sage-800">Syar'i Check</div>
+                                    <div class="text-[11px] text-gray-500">Botanical Edition • Syar'i With Heart & Grace</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-sage-100 text-sage-800 border border-sage-200">Versi 1.0.0</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- MODAL EDIT SANTRI -->
@@ -489,6 +1160,61 @@
         </div>
     </div>
 
+    <!-- MODAL DOKUMEN LEGAL (SYARAT & KETENTUAN / KEBIJAKAN PRIVASI) -->
+    <div id="legal-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="glass-card bg-white rounded-3xl p-6 max-w-lg w-full mx-4 shadow-2xl border border-sage-200 max-h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b border-sage-100">
+                <h3 id="legal-modal-title" class="font-serif font-bold text-lg text-sage-800">Dokumen</h3>
+                <button onclick="closeLegalModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="legal-modal-body" class="text-xs sm:text-sm text-gray-600 space-y-3 overflow-y-auto pr-1 leading-relaxed"></div>
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeLegalModal()" class="px-5 py-2 rounded-xl text-xs font-bold bg-sage-500 hover:bg-sage-700 text-white transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL HUBUNGI DUKUNGAN PELANGGAN -->
+    <div id="support-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="glass-card bg-white rounded-3xl p-6 max-w-md w-full mx-4 shadow-2xl border border-sage-200">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b border-sage-100">
+                <h3 class="font-serif font-bold text-lg text-sage-800 flex items-center gap-2">
+                    <i class="fa-solid fa-headset text-sage-500"></i> Dukungan Pelanggan
+                </h3>
+                <button onclick="closeSupportModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="submitSupportForm(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-sage-800 mb-1">Subjek Bantuan</label>
+                    <input type="text" id="support-subject" required placeholder="Contoh: Kendala backup data" class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 outline-none focus:ring-2 focus:ring-sage-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-sage-800 mb-1">Pesan</label>
+                    <textarea id="support-message" required rows="3" placeholder="Tuliskan pertanyaan atau kendala Anda..." class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-sage-200 outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeSupportModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 hover:bg-gray-100">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-sage-500 hover:bg-sage-700 text-white transition">Kirim Pesan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI AKUN (LOG OUT / HAPUS AKUN) -->
+    <div id="account-action-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="glass-card bg-white rounded-3xl p-6 max-w-sm w-full mx-4 shadow-2xl border border-rose-200 text-center">
+            <div id="account-action-icon" class="w-12 h-12 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+            <h3 id="account-action-title" class="font-serif font-bold text-lg text-sage-800 mb-1">Konfirmasi</h3>
+            <p id="account-action-desc" class="text-xs text-gray-500 mb-5"></p>
+            <div class="flex justify-center gap-2">
+                <button onclick="closeAccountActionModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-500 hover:bg-gray-100">Batal</button>
+                <button onclick="confirmAccountAction()" id="account-action-confirm-btn" class="px-5 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-600 text-white transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- NOTIFICATION TOAST -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-sage-800 text-white text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3">
         <i class="fa-solid fa-circle-check text-rose-300 text-lg"></i>
@@ -537,6 +1263,7 @@
         // Initialize App
         window.onload = function() {
             createPetals();
+            initSettings();
             const dateInput = document.getElementById('journal-date');
             dateInput.value = selectedDate;
             updateDateDisplay();
@@ -809,6 +1536,132 @@
             showToast('MasyaAllah! Semua santri dicentang lengkap! ✨');
         }
 
+        // ================= RUNTUNAN API (STREAK HARIAN) =================
+        function shiftDateString(dateStr, deltaDays) {
+            const d = new Date(dateStr + 'T00:00:00');
+            d.setDate(d.getDate() + deltaDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function isDayAllComplete(dateStr) {
+            if (santriList.length === 0) return false;
+            const dayData = dailyRecords[dateStr];
+            if (!dayData) return false;
+            return santriList.every(s => {
+                const rec = dayData[s.id];
+                return rec && rec.ciput && rec.handsock && rec.socks;
+            });
+        }
+
+        function calculateGlobalStreak() {
+            const today = getTodayString();
+            const todayComplete = isDayAllComplete(today);
+
+            // Hitung runtunan saat ini (mulai hari ini jika lengkap, atau dari kemarin jika hari ini belum selesai)
+            let currentStreak = 0;
+            let cursor = todayComplete ? today : shiftDateString(today, -1);
+            while (isDayAllComplete(cursor)) {
+                currentStreak++;
+                cursor = shiftDateString(cursor, -1);
+            }
+
+            // Hitung rekor terbaik sepanjang riwayat
+            const completedDates = Object.keys(dailyRecords)
+                .filter(d => isDayAllComplete(d))
+                .sort();
+
+            let bestStreak = 0;
+            let run = 0;
+            let prev = null;
+            completedDates.forEach(d => {
+                if (prev && shiftDateString(prev, 1) === d) {
+                    run++;
+                } else {
+                    run = 1;
+                }
+                if (run > bestStreak) bestStreak = run;
+                prev = d;
+            });
+
+            return { currentStreak, bestStreak: Math.max(bestStreak, currentStreak), todayComplete };
+        }
+
+        function calculateSantriStreak(santriId) {
+            const today = getTodayString();
+            const isSantriDone = (dateStr) => {
+                const rec = dailyRecords[dateStr]?.[santriId];
+                return Boolean(rec && rec.ciput && rec.handsock && rec.socks);
+            };
+            let streak = 0;
+            let cursor = isSantriDone(today) ? today : shiftDateString(today, -1);
+            while (isSantriDone(cursor)) {
+                streak++;
+                cursor = shiftDateString(cursor, -1);
+            }
+            return streak;
+        }
+
+        function renderStreakBanner() {
+            const { currentStreak, bestStreak, todayComplete } = calculateGlobalStreak();
+            const flameBox = document.getElementById('streak-flame-icon');
+            const badge = document.getElementById('streak-status-badge');
+            const subtitle = document.getElementById('streak-subtitle');
+
+            document.getElementById('streak-current').innerText = currentStreak;
+            document.getElementById('streak-best').innerText = `${bestStreak} hari`;
+
+            if (currentStreak > 0 && todayComplete) {
+                flameBox.className = 'w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-rose-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-md border border-orange-300 transition-all duration-300 flame-active';
+                badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700 border border-orange-200';
+                badge.innerText = 'Api Menyala 🔥';
+                subtitle.innerText = `MasyaAllah! Kepatuhan SOP 100% terjaga selama ${currentStreak} hari berturut-turut.`;
+            } else if (currentStreak > 0 && !todayComplete) {
+                flameBox.className = 'w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-200 to-orange-200 text-orange-600 flex items-center justify-center text-2xl shrink-0 shadow-inner border border-amber-300 transition-all duration-300';
+                badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
+                badge.innerText = 'Jaga Runtunan! ⏳';
+                subtitle.innerText = `Selesaikan ceklist hari ini agar runtunan ${currentStreak} harimu tetap menyala.`;
+            } else {
+                flameBox.className = 'w-14 h-14 rounded-2xl bg-gradient-to-br from-gray-100 to-amber-50 text-gray-400 flex items-center justify-center text-2xl shrink-0 shadow-inner border border-gray-200 transition-all duration-300';
+                badge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 border border-sage-200';
+                badge.innerText = 'Mulai Hari Ini ✨';
+                subtitle.innerText = 'Lengkapi SOP seluruh santri (100%) setiap hari untuk menyalakan runtunan api.';
+            }
+
+            // Render 7 hari terakhir
+            const weekStrip = document.getElementById('streak-week-strip');
+            weekStrip.innerHTML = '';
+            const today = getTodayString();
+            const dayLabels = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+            for (let i = -6; i <= 0; i++) {
+                const dStr = shiftDateString(today, i);
+                const dObj = new Date(dStr + 'T00:00:00');
+                const dayName = dayLabels[dObj.getDay()];
+                const done = isDayAllComplete(dStr);
+                const isSelected = dStr === selectedDate;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.title = `${dStr} (${done ? '100% Lengkap' : 'Belum Lengkap'})`;
+                btn.onclick = () => openDateInJournal(dStr);
+                btn.className = `flex flex-col items-center gap-1 group focus:outline-none`;
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs transition ${
+                        done
+                            ? 'bg-gradient-to-br from-orange-400 to-amber-500 text-white shadow-sm'
+                            : 'bg-white/80 text-gray-300 border border-sage-200 group-hover:border-amber-300'
+                    } ${isSelected ? 'ring-2 ring-sage-500 ring-offset-1' : ''}">
+                        <i class="fa-solid ${done ? 'fa-fire-flame-curved' : 'fa-circle-dot'}"></i>
+                    </div>
+                    <span class="text-[10px] font-bold ${i === 0 ? 'text-orange-600' : 'text-gray-500'}">${dayName}</span>
+                `;
+                weekStrip.appendChild(btn);
+            }
+        }
+
         function renderSantriChecklist() {
             const container = document.getElementById('santri-checklist-container');
             const searchQuery = (document.getElementById('search-santri-journal')?.value || '').toLowerCase();
@@ -834,6 +1687,8 @@
             document.getElementById('stat-percentage').innerText = `${percentage}%`;
             document.getElementById('progress-text').innerText = `${percentage}%`;
             document.getElementById('progress-bar').style.width = `${percentage}%`;
+
+            renderStreakBanner();
 
             if (totalSantri === 0) {
                 container.innerHTML = `
@@ -869,6 +1724,7 @@
             filteredSantri.forEach((santri, idx) => {
                 const rec = getRecordForSantri(selectedDate, santri.id);
                 const isComplete = rec.ciput && rec.handsock && rec.socks;
+                const santriStreak = calculateSantriStreak(santri.id);
 
                 const card = document.createElement('div');
                 card.className = `rounded-2xl p-4 sm:p-5 transition duration-200 border ${isComplete ? 'bg-sage-50/90 border-sage-300 shadow-sm' : 'bg-white/85 border-sage-100 hover:border-sage-200'}`;
@@ -882,7 +1738,10 @@
                                     ${isComplete ? '<i class="fa-solid fa-spa"></i>' : (idx + 1)}
                                 </div>
                                 <div class="min-w-0">
-                                    <h3 class="font-bold text-sm sm:text-base text-sage-800 truncate">${escapeHtml(santri.name)}</h3>
+                                    <div class="flex items-center gap-1.5">
+                                        <h3 class="font-bold text-sm sm:text-base text-sage-800 truncate">${escapeHtml(santri.name)}</h3>
+                                        ${santriStreak > 0 ? `<span title="Runtunan ${santriStreak} hari berturut-turut" class="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-600 border border-orange-200 shrink-0"><i class="fa-solid fa-fire-flame-curved"></i>${santriStreak}</span>` : ''}
+                                    </div>
                                     <p class="text-[11px] text-gray-500 truncate">${santri.info ? escapeHtml(santri.info) : 'Santri Syar\'i'}</p>
                                 </div>
                             </div>
@@ -943,7 +1802,7 @@
 
             const pct = santriList.length > 0 ? Math.round((completeList.length / santriList.length) * 100) : 0;
             const reportText = [
-                `🌿 *JURNAL SOP PERLENGKAPAN SYAR'I* 🌿`,
+                `🌿 *SYAR'I CHECK — LAPORAN SOP HARIAN* 🌿`,
                 `📅 Tanggal: ${dateLabel}`,
                 `📊 Kepatuhan: ${completeList.length}/${santriList.length} Santri (${pct}%)`,
                 ``,
@@ -1189,6 +2048,534 @@
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 3000);
         }
+
+        // ================= PENGATURAN (SETTINGS) =================
+        const defaultSettings = {
+            profile: {
+                name: 'Pengurus Syar\'i',
+                email: 'pengurus@syaricheck.id',
+                phone: '081234567890',
+                photo: ''
+            },
+            security: {
+                twoFactor: false
+            },
+            appearance: {
+                theme: 'light',
+                language: 'id',
+                textSize: 'normal'
+            },
+            notifications: {
+                push: true,
+                email: false,
+                typeSop: true,
+                typeStreak: true,
+                typeStock: true,
+                typeWeekly: false
+            },
+            privacy: {
+                camera: false,
+                location: false,
+                storage: true,
+                microphone: false,
+                visProfile: 'all',
+                visActivity: 'admin'
+            },
+            storage: {
+                cloudSync: false,
+                lastSync: null
+            }
+        };
+
+        let settingsData = loadSettingsStorage();
+        let pendingAccountAction = null;
+
+        function loadSettingsStorage() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('syari_settings'));
+                if (!saved) return JSON.parse(JSON.stringify(defaultSettings));
+                return {
+                    profile: { ...defaultSettings.profile, ...(saved.profile || {}) },
+                    security: { ...defaultSettings.security, ...(saved.security || {}) },
+                    appearance: { ...defaultSettings.appearance, ...(saved.appearance || {}) },
+                    notifications: { ...defaultSettings.notifications, ...(saved.notifications || {}) },
+                    privacy: { ...defaultSettings.privacy, ...(saved.privacy || {}) },
+                    storage: { ...defaultSettings.storage, ...(saved.storage || {}) }
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultSettings));
+            }
+        }
+
+        function saveSettingsStorage() {
+            localStorage.setItem('syari_settings', JSON.stringify(settingsData));
+            updateStorageUsageDisplay();
+        }
+
+        function initSettings() {
+            // Profile
+            document.getElementById('set-profile-name').value = settingsData.profile.name || '';
+            document.getElementById('set-profile-email').value = settingsData.profile.email || '';
+            document.getElementById('set-profile-phone').value = settingsData.profile.phone || '';
+            renderProfileAvatar();
+
+            // 2FA
+            const twoFaCheckbox = document.getElementById('set-twofa');
+            twoFaCheckbox.checked = Boolean(settingsData.security.twoFactor);
+            updateTwoFactorBadge(twoFaCheckbox.checked);
+
+            // Appearance
+            applyTheme(settingsData.appearance.theme);
+            applyTextSize(settingsData.appearance.textSize);
+            document.getElementById('set-language').value = settingsData.appearance.language || 'id';
+            applyLanguage(settingsData.appearance.language || 'id');
+
+            // Notifications
+            document.getElementById('notif-push').checked = settingsData.notifications.push;
+            document.getElementById('notif-email').checked = settingsData.notifications.email;
+            document.getElementById('notif-type-sop').checked = settingsData.notifications.typeSop;
+            document.getElementById('notif-type-streak').checked = settingsData.notifications.typeStreak;
+            document.getElementById('notif-type-stock').checked = settingsData.notifications.typeStock;
+            document.getElementById('notif-type-weekly').checked = settingsData.notifications.typeWeekly;
+
+            // Privacy & Permissions
+            document.getElementById('perm-camera').checked = settingsData.privacy.camera;
+            document.getElementById('perm-location').checked = settingsData.privacy.location;
+            document.getElementById('perm-storage').checked = settingsData.privacy.storage;
+            document.getElementById('perm-microphone').checked = settingsData.privacy.microphone;
+            document.getElementById('vis-profile').value = settingsData.privacy.visProfile;
+            document.getElementById('vis-activity').value = settingsData.privacy.visActivity;
+
+            // Storage & Cloud
+            document.getElementById('set-cloud-sync').checked = settingsData.storage.cloudSync;
+            document.getElementById('cloud-last-sync').innerText = settingsData.storage.lastSync || 'Belum pernah';
+            updateStorageUsageDisplay();
+        }
+
+        function switchSettingsPanel(panelName) {
+            document.querySelectorAll('.settings-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.settings-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sage-500', 'text-white', 'shadow-sm');
+                btn.classList.add('text-sage-800', 'hover:bg-sage-100');
+            });
+
+            document.getElementById(`spanel-${panelName}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`snav-${panelName}`);
+            activeNav.classList.add('bg-sage-500', 'text-white', 'shadow-sm');
+            activeNav.classList.remove('text-sage-800', 'hover:bg-sage-100');
+
+            if (panelName === 'storage') updateStorageUsageDisplay();
+        }
+
+        // 1. Account & Profile Handlers
+        function renderProfileAvatar() {
+            const box = document.getElementById('profile-avatar-preview');
+            if (settingsData.profile.photo) {
+                box.innerHTML = `<img src="${settingsData.profile.photo}" alt="Foto Profil" class="w-full h-full object-cover">`;
+            } else {
+                const initials = (settingsData.profile.name || 'P').trim().charAt(0).toUpperCase();
+                box.innerHTML = `<span class="font-serif text-2xl">${escapeHtml(initials)}</span>`;
+            }
+        }
+
+        function handleProfilePhotoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (file.size > 1.5 * 1024 * 1024) {
+                showToast('Ukuran foto maksimal 1.5 MB ⚠️');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                settingsData.profile.photo = e.target.result;
+                saveSettingsStorage();
+                renderProfileAvatar();
+                showToast('Foto profil berhasil diperbarui! ✨');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeProfilePhoto() {
+            settingsData.profile.photo = '';
+            saveSettingsStorage();
+            renderProfileAvatar();
+            showToast('Foto profil dihapus');
+        }
+
+        function saveProfileSettings(event) {
+            event.preventDefault();
+            settingsData.profile.name = document.getElementById('set-profile-name').value.trim() || 'Pengurus Syar\'i';
+            settingsData.profile.email = document.getElementById('set-profile-email').value.trim();
+            settingsData.profile.phone = document.getElementById('set-profile-phone').value.trim();
+            saveSettingsStorage();
+            renderProfileAvatar();
+            showToast('Data diri berhasil disimpan! 🌸');
+        }
+
+        function changePassword(event) {
+            event.preventDefault();
+            const newPass = document.getElementById('set-pass-new').value;
+            const confirmPass = document.getElementById('set-pass-confirm').value;
+            if (newPass !== confirmPass) {
+                showToast('Konfirmasi kata sandi baru tidak cocok! ⚠️');
+                return;
+            }
+            document.getElementById('set-pass-old').value = '';
+            document.getElementById('set-pass-new').value = '';
+            document.getElementById('set-pass-confirm').value = '';
+            showToast('Kata sandi berhasil diperbarui! 🔐');
+        }
+
+        function updateTwoFactorBadge(enabled) {
+            const badge = document.getElementById('twofa-badge');
+            if (enabled) {
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 border border-sage-200';
+                badge.innerText = 'Aktif ✓';
+            } else {
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600';
+                badge.innerText = 'Nonaktif';
+            }
+        }
+
+        function toggleTwoFactor(enabled) {
+            settingsData.security.twoFactor = enabled;
+            saveSettingsStorage();
+            updateTwoFactorBadge(enabled);
+            showToast(enabled ? 'Autentikasi Dua Faktor (2FA) diaktifkan! 🛡️' : 'Autentikasi Dua Faktor (2FA) dinonaktifkan');
+        }
+
+        function openAccountActionModal(action) {
+            pendingAccountAction = action;
+            const modal = document.getElementById('account-action-modal');
+            const title = document.getElementById('account-action-title');
+            const desc = document.getElementById('account-action-desc');
+            const btn = document.getElementById('account-action-confirm-btn');
+            const icon = document.getElementById('account-action-icon');
+
+            if (action === 'logout') {
+                title.innerText = 'Keluar dari Akun?';
+                desc.innerText = 'Sesi Anda akan diakhiri. Data lokal tetap aman di perangkat ini.';
+                btn.innerText = 'Ya, Keluar';
+                icon.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i>';
+            } else {
+                title.innerText = 'Hapus Akun & Data?';
+                desc.innerText = 'Semua data profil, pengaturan, dan riwayat lokal pada perangkat ini akan dihapus permanen.';
+                btn.innerText = 'Ya, Hapus Akun';
+                icon.innerHTML = '<i class="fa-solid fa-user-xmark"></i>';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeAccountActionModal() {
+            const modal = document.getElementById('account-action-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function confirmAccountAction() {
+            if (pendingAccountAction === 'logout') {
+                closeAccountActionModal();
+                showToast('Anda telah keluar dari sesi akun. Sampai jumpa! 👋');
+            } else if (pendingAccountAction === 'delete') {
+                localStorage.removeItem('syari_settings');
+                localStorage.removeItem('syari_daily_records');
+                localStorage.removeItem('syari_santri_list');
+                localStorage.removeItem('syari_inventory');
+                settingsData = JSON.parse(JSON.stringify(defaultSettings));
+                santriList = JSON.parse(JSON.stringify(defaultSantriList));
+                dailyRecords = {};
+                inventoryData = JSON.parse(JSON.stringify(defaultInventory));
+                initSettings();
+                renderSantriChecklist();
+                renderSantriManagement();
+                renderInventory();
+                renderLogs();
+                closeAccountActionModal();
+                showToast('Akun & seluruh data lokal telah direset.');
+            }
+        }
+
+        // 2. Appearance & Language Handlers
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.body.classList.toggle('dark-mode', isDark);
+            const lightBtn = document.getElementById('theme-btn-light');
+            const darkBtn = document.getElementById('theme-btn-dark');
+            if (lightBtn && darkBtn) {
+                lightBtn.classList.toggle('border-sage-500', !isDark);
+                lightBtn.classList.toggle('border-sage-200', isDark);
+                darkBtn.classList.toggle('border-sage-500', isDark);
+                darkBtn.classList.toggle('border-sage-200', !isDark);
+            }
+        }
+
+        function setTheme(theme) {
+            settingsData.appearance.theme = theme;
+            saveSettingsStorage();
+            applyTheme(theme);
+            showToast(theme === 'dark' ? 'Mode Gelap diaktifkan 🌙' : 'Mode Terang diaktifkan ☀️');
+        }
+
+        function applyTextSize(size) {
+            document.documentElement.classList.remove('text-size-small', 'text-size-normal', 'text-size-large');
+            document.documentElement.classList.add(`text-size-${size}`);
+            ['small', 'normal', 'large'].forEach(s => {
+                const btn = document.getElementById(`tsize-${s}`);
+                if (!btn) return;
+                btn.classList.toggle('border-sage-500', s === size);
+                btn.classList.toggle('bg-sage-50', s === size);
+                btn.classList.toggle('border-sage-200', s !== size);
+            });
+        }
+
+        function setTextSize(size) {
+            settingsData.appearance.textSize = size;
+            saveSettingsStorage();
+            applyTextSize(size);
+            showToast('Ukuran teks berhasil disesuaikan ✨');
+        }
+
+        const i18nLabels = {
+            id: { tabLogs: 'Riwayat Laporan', tabSettings: 'Pengaturan', settingsTitle: 'Pengaturan' },
+            en: { tabLogs: 'Report History', tabSettings: 'Settings', settingsTitle: 'Settings' },
+            ar: { tabLogs: 'سجل التقارير', tabSettings: 'الإعدادات', settingsTitle: 'الإعدادات' }
+        };
+
+        function applyLanguage(lang) {
+            const dict = i18nLabels[lang] || i18nLabels.id;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerText = dict[key];
+            });
+            document.documentElement.lang = lang;
+        }
+
+        function setLanguage(lang) {
+            settingsData.appearance.language = lang;
+            saveSettingsStorage();
+            applyLanguage(lang);
+            showToast('Bahasa aplikasi diperbarui 🌐');
+        }
+
+        // 3. Notifications Handlers
+        function updateNotificationSetting(key, value) {
+            settingsData.notifications[key] = value;
+            saveSettingsStorage();
+            showToast('Pengaturan notifikasi disimpan 🔔');
+        }
+
+        // 4. Privacy & Permissions Handlers
+        function updatePermission(key, value) {
+            settingsData.privacy[key] = value;
+            saveSettingsStorage();
+            const names = { camera: 'Kamera', location: 'Lokasi', storage: 'Penyimpanan', microphone: 'Mikrofon' };
+            showToast(`Izin ${names[key]} ${value ? 'diizinkan' : 'dinonaktifkan'}`);
+        }
+
+        function updateVisibility(key, value) {
+            if (key === 'profile') settingsData.privacy.visProfile = value;
+            if (key === 'activity') settingsData.privacy.visActivity = value;
+            saveSettingsStorage();
+            showToast('Pengaturan visibilitas data diperbarui 🔒');
+        }
+
+        // 5. Storage & Data Handlers
+        function updateStorageUsageDisplay() {
+            const el = document.getElementById('storage-usage-text');
+            if (!el) return;
+            let totalBytes = 0;
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                const v = localStorage.getItem(k) || '';
+                totalBytes += (k.length + v.length) * 2;
+            }
+            el.innerText = `${(totalBytes / 1024).toFixed(2)} KB`;
+        }
+
+        function clearAppCache() {
+            sessionStorage.clear();
+            updateStorageUsageDisplay();
+            showToast('Cache aplikasi berhasil dibersihkan! 🧹');
+        }
+
+        function exportBackupData() {
+            const payload = {
+                app: 'Syar\'i Check',
+                version: '1.0.0',
+                exportedAt: new Date().toISOString(),
+                santriList,
+                dailyRecords,
+                inventoryData,
+                settingsData
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-syari-check-${getTodayString()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File cadangan JSON berhasil diunduh! 💾');
+        }
+
+        function importBackupData(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.santriList)) santriList = parsed.santriList;
+                    if (parsed.dailyRecords && typeof parsed.dailyRecords === 'object') dailyRecords = parsed.dailyRecords;
+                    if (Array.isArray(parsed.inventoryData)) inventoryData = parsed.inventoryData;
+                    if (parsed.settingsData) settingsData = { ...defaultSettings, ...parsed.settingsData };
+
+                    saveSantriStorage();
+                    saveDailyRecordsStorage();
+                    localStorage.setItem('syari_inventory', JSON.stringify(inventoryData));
+                    saveSettingsStorage();
+
+                    initSettings();
+                    renderSantriChecklist();
+                    renderSantriManagement();
+                    renderInventory();
+                    renderLogs();
+                    showToast('Data cadangan berhasil dipulihkan! ✨');
+                } catch (err) {
+                    showToast('Format file cadangan tidak valid ⚠️');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function toggleCloudSync(enabled) {
+            settingsData.storage.cloudSync = enabled;
+            if (enabled) {
+                settingsData.storage.lastSync = new Date().toLocaleString('id-ID');
+                document.getElementById('cloud-last-sync').innerText = settingsData.storage.lastSync;
+            }
+            saveSettingsStorage();
+            showToast(enabled ? 'Sinkronisasi otomatis ke cloud aktif ☁️' : 'Sinkronisasi cloud dinonaktifkan');
+        }
+
+        function syncNow() {
+            settingsData.storage.lastSync = new Date().toLocaleString('id-ID');
+            saveSettingsStorage();
+            document.getElementById('cloud-last-sync').innerText = settingsData.storage.lastSync;
+            showToast('Data berhasil disinkronkan ke cloud! ☁️✨');
+        }
+
+        // 6. About & Support Handlers
+        function openLegalModal(type) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('legal-modal-title');
+            const body = document.getElementById('legal-modal-body');
+
+            if (type === 'terms') {
+                title.innerText = 'Syarat & Ketentuan (Terms of Service)';
+                body.innerHTML = `
+                    <p><strong>1. Penggunaan Aplikasi:</strong> Syar'i Check disediakan untuk membantu pencatatan SOP harian perlengkapan santri dan manajemen stok lemari secara mandiri.</p>
+                    <p><strong>2. Tanggung Jawab Data:</strong> Pengguna bertanggung jawab atas keakuratan data santri dan disarankan melakukan cadangan berkala (Backup JSON).</p>
+                    <p><strong>3. Pembaruan Layanan:</strong> Fitur dan tampilan aplikasi dapat diperbarui sewaktu-waktu demi meningkatkan kenyamanan pengguna.</p>
+                `;
+            } else {
+                title.innerText = 'Kebijakan Privasi (Privacy Policy)';
+                body.innerHTML = `
+                    <p><strong>1. Penyimpanan Lokal:</strong> Seluruh data profil, daftar santri, catatan harian, dan inventaris disimpan langsung pada penyimpanan lokal browser (localStorage) perangkat Anda.</p>
+                    <p><strong>2. Izin Perangkat:</strong> Pengaturan kamera, lokasi, penyimpanan, dan mikrofon hanya digunakan sesuai izin yang Anda aktifkan di menu Privasi & Izin.</p>
+                    <p><strong>3. Keamanan:</strong> Kami tidak membagikan data pribadi Anda kepada pihak ketiga tanpa persetujuan Anda.</p>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function openSupportModal() {
+            const modal = document.getElementById('support-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeSupportModal() {
+            const modal = document.getElementById('support-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function submitSupportForm(event) {
+            event.preventDefault();
+            document.getElementById('support-subject').value = '';
+            document.getElementById('support-message').value = '';
+            closeSupportModal();
+            showToast('Pesan dukungan pelanggan berhasil dikirim! 💌');
+        }
+
+        // ================= PWA (SERVICE WORKER & INSTALL PROMPT) =================
+        let deferredPwaPrompt = null;
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((reg) => {
+                        console.log('Syar\'i Check SW registered:', reg.scope);
+                    })
+                    .catch((err) => {
+                        console.warn('Syar\'i Check SW registration failed:', err);
+                    });
+            });
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            const installBtn = document.getElementById('pwa-install-btn');
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPwaPrompt = null;
+            const installBtn = document.getElementById('pwa-install-btn');
+            if (installBtn) installBtn.classList.add('hidden');
+            showToast('Syar\'i Check berhasil dipasang sebagai aplikasi! 🌸');
+        });
+
+        async function installPWA() {
+            if (!deferredPwaPrompt) {
+                showToast('Gunakan menu browser "Add to Home Screen / Install App" untuk memasang aplikasi.');
+                return;
+            }
+            deferredPwaPrompt.prompt();
+            const { outcome } = await deferredPwaPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('Memasang aplikasi Syar\'i Check... ✨');
+            }
+            deferredPwaPrompt = null;
+            const installBtn = document.getElementById('pwa-install-btn');
+            if (installBtn) installBtn.classList.add('hidden');
+        }
+
+        function updateOnlineStatus() {
+            const badge = document.getElementById('pwa-offline-badge');
+            if (!badge) return;
+            if (navigator.onLine) {
+                badge.classList.add('hidden');
+            } else {
+                badge.classList.remove('hidden');
+                showToast('Anda sedang offline — aplikasi tetap berjalan dari cache PWA 🌿');
+            }
+        }
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
     </script>
 </body>
 </html>

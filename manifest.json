@@ -1,0 +1,33 @@
+{
+  "name": "Syar'i Check - Botanical Edition",
+  "short_name": "Syar'i Check",
+  "description": "SOP Ceklist & Manajemen Lemari untuk menjaga kerapihan, kebersihan, dan kesempurnaan berbusana syar'i harianmu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f4eb",
+  "theme_color": "#729872",
+  "lang": "id",
+  "categories": ["lifestyle", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
